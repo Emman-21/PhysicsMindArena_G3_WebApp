@@ -1,6 +1,9 @@
+
+/* eslint-disable */
+
 import React, { useState, useEffect, useCallback } from 'react';
 import { Trophy, Zap, Brain, Clock, Target, Award, ChevronRight, Medal, Moon, Sun, Download, Filter, ShieldHalf, Swords } from 'lucide-react';
-
+import storage from './utils/storage';
 
 const mockWebSocket = {
   rooms: {},
@@ -109,84 +112,85 @@ const MultiplayerSetup = ({ darkMode, onBack, onCreateRoom, onJoinRoom }) => {
   );
 };
 
-const WaitingRoom = ({ darkMode, roomCode, connectedPlayers, onStartGame, onCancel }) => {
-  const cardClass = darkMode 
-    ? 'bg-slate-900/80 backdrop-blur-xl border-purple-500/30' 
-    : 'bg-white/80 backdrop-blur-xl border-purple-300';
-  const textClass = darkMode ? 'text-white' : 'text-gray-900';
-  const textSecondary = darkMode ? 'text-gray-400' : 'text-gray-600';
+// eslint-disable-next-line no-unused-vars
+// const WaitingRoom = ({ darkMode, roomCode, connectedPlayers, onStartGame, onCancel }) => {
+//   const cardClass = darkMode 
+//     ? 'bg-slate-900/80 backdrop-blur-xl border-purple-500/30' 
+//     : 'bg-white/80 backdrop-blur-xl border-purple-300';
+//   const textClass = darkMode ? 'text-white' : 'text-gray-900';
+//   const textSecondary = darkMode ? 'text-gray-400' : 'text-gray-600';
 
-  return (
-    <div className={`${cardClass} rounded-2xl p-8 border text-center`}>
-      <div className="text-6xl mb-4">⏳</div>
-      <h3 className={`text-3xl font-bold ${textClass} mb-2`}>Waiting for Players</h3>
+//   return (
+//     <div className={`${cardClass} rounded-2xl p-8 border text-center`}>
+//       <div className="text-6xl mb-4">⏳</div>
+//       <h3 className={`text-3xl font-bold ${textClass} mb-2`}>Waiting for Players</h3>
       
-      <div className={`p-4 rounded-xl mb-6 ${darkMode ? 'bg-yellow-900/20' : 'bg-yellow-50'}`}>
-        <p className={`text-2xl font-mono font-bold ${darkMode ? 'text-yellow-300' : 'text-yellow-600'}`}>
-          Room Code: {roomCode}
-        </p>
-        <p className={textSecondary}>Share this code with your friend!</p>
-      </div>
+//       <div className={`p-4 rounded-xl mb-6 ${darkMode ? 'bg-yellow-900/20' : 'bg-yellow-50'}`}>
+//         <p className={`text-2xl font-mono font-bold ${darkMode ? 'text-yellow-300' : 'text-yellow-600'}`}>
+//           Room Code: {roomCode}
+//         </p>
+//         <p className={textSecondary}>Share this code with your friend!</p>
+//       </div>
 
-      <div className="mb-6">
-        <h4 className={`text-lg font-bold ${textClass} mb-3`}>Connected Players:</h4>
-        <div className="space-y-2">
-          {connectedPlayers.map((player, index) => (
-            <div 
-              key={index}
-              className={`p-3 rounded-lg ${
-                darkMode ? 'bg-slate-800' : 'bg-gray-100'
-              } flex items-center gap-3`}
-            >
-              <span className="text-2xl">
-                {index === 0 ? '👑' : '🎯'}
-              </span>
-              <span className={textClass}>{player}</span>
-              {index === 0 && (
-                <span className={`text-xs px-2 py-1 rounded ${
-                  darkMode ? 'bg-purple-600' : 'bg-purple-500 text-white'
-                }`}>
-                  Host
-                </span>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
+//       <div className="mb-6">
+//         <h4 className={`text-lg font-bold ${textClass} mb-3`}>Connected Players:</h4>
+//         <div className="space-y-2">
+//           {connectedPlayers.map((player, index) => (
+//             <div 
+//               key={index}
+//               className={`p-3 rounded-lg ${
+//                 darkMode ? 'bg-slate-800' : 'bg-gray-100'
+//               } flex items-center gap-3`}
+//             >
+//               <span className="text-2xl">
+//                 {index === 0 ? '👑' : '🎯'}
+//               </span>
+//               <span className={textClass}>{player}</span>
+//               {index === 0 && (
+//                 <span className={`text-xs px-2 py-1 rounded ${
+//                   darkMode ? 'bg-purple-600' : 'bg-purple-500 text-white'
+//                 }`}>
+//                   Host
+//                 </span>
+//               )}
+//             </div>
+//           ))}
+//         </div>
+//       </div>
 
-      {connectedPlayers.length >= 2 ? (
-        <div className="space-y-3">
-          <button
-            onClick={onStartGame}
-            className="w-full py-3 bg-green-600 hover:bg-green-500 rounded-xl font-semibold text-white transition-all"
-          >
-            🚀 Start Battle ({connectedPlayers.length}/2 Players)
-          </button>
-          <button
-            onClick={onCancel}
-            className="w-full py-3 bg-gray-600 hover:bg-gray-500 rounded-xl font-semibold text-white transition-all"
-          >
-            Cancel
-          </button>
-        </div>
-      ) : (
-        <div>
-          <div className={`p-4 rounded-xl mb-4 ${darkMode ? 'bg-blue-900/20' : 'bg-blue-50'}`}>
-            <p className={textSecondary}>
-              ⏰ Waiting for {2 - connectedPlayers.length} more player...
-            </p>
-          </div>
-          <button
-            onClick={onCancel}
-            className="w-full py-3 bg-gray-600 hover:bg-gray-500 rounded-xl font-semibold text-white transition-all"
-          >
-            Cancel
-          </button>
-        </div>
-      )}
-    </div>
-  );
-};
+//       {connectedPlayers.length >= 2 ? (
+//         <div className="space-y-3">
+//           <button
+//             onClick={onStartGame}
+//             className="w-full py-3 bg-green-600 hover:bg-green-500 rounded-xl font-semibold text-white transition-all"
+//           >
+//             🚀 Start Battle ({connectedPlayers.length}/2 Players)
+//           </button>
+//           <button
+//             onClick={onCancel}
+//             className="w-full py-3 bg-gray-600 hover:bg-gray-500 rounded-xl font-semibold text-white transition-all"
+//           >
+//             Cancel
+//           </button>
+//         </div>
+//       ) : (
+//         <div>
+//           <div className={`p-4 rounded-xl mb-4 ${darkMode ? 'bg-blue-900/20' : 'bg-blue-50'}`}>
+//             <p className={textSecondary}>
+//               ⏰ Waiting for {2 - connectedPlayers.length} more player...
+//             </p>
+//           </div>
+//           <button
+//             onClick={onCancel}
+//             className="w-full py-3 bg-gray-600 hover:bg-gray-500 rounded-xl font-semibold text-white transition-all"
+//           >
+//             Cancel
+//           </button>
+//         </div>
+//       )}
+//     </div>
+//   );
+// };
 
 const checkAchievements = (user, battleResult = null, fastAnswers = 0, maxStreak = 0) => {
   const newAchievements = [];
@@ -302,25 +306,6 @@ const checkAchievements = (user, battleResult = null, fastAnswers = 0, maxStreak
 };
 
 
-
-const mockStorage = {
-  data: {},
-  async get(key) {
-    const stored = localStorage.getItem(key);
-    return stored ? { value: stored } : null;
-  },
-  async set(key, value) {
-    localStorage.setItem(key, value);
-    return { value };
-  },
-  async list(prefix) {
-    const keys = Object.keys(localStorage).filter(k => k.startsWith(prefix));
-    return { keys };
-  }
-};
-
-const storage = typeof window.storage !== 'undefined' ? window.storage : mockStorage;
-
 const avatars = ['🧑‍🔬', '👨‍🎓', '👩‍🚀', '🦸', '🧙', '🤖', '👽', '🦹‍♀️'];
 const achievements = [
   // Original Achievements
@@ -379,17 +364,22 @@ function App() {
   const [fastAnswers, setFastAnswers] = useState(0);
   const [maxStreak, setMaxStreak] = useState(0);
   const [expandedLaw, setExpandedLaw] = useState(null); // ← ADD THIS LINE HERE!
-  const [userProgress, setUserProgress] = useState({
-    mechanics: { easy: 0, medium: 0, hard: 0, total: 0 },
-    electricity: { easy: 0, medium: 0, hard: 0, total: 0 },
-    optics: { easy: 0, medium: 0, hard: 0, total: 0 },
-    thermodynamics: { easy: 0, medium: 0, hard: 0, total: 0 }
-  });
+
+  // eslint-disable-next-line
+  // const [userProgress, setUserProgress] = useState({
+  //   mechanics: { easy: 0, medium: 0, hard: 0, total: 0 },
+  //   electricity: { easy: 0, medium: 0, hard: 0, total: 0 },
+  //   optics: { easy: 0, medium: 0, hard: 0, total: 0 },
+  //   thermodynamics: { easy: 0, medium: 0, hard: 0, total: 0 }
+  // });
+
   const [showSolution, setShowSolution] = useState(false);
   
   // battle arena ---
   const [battleStep, setBattleStep] = useState('setup');
-  const [selectedBattleTopic, setSelectedBattleTopic] = useState(null);
+
+  // eslint-disable-next-line
+  // const [selectedBattleTopic, setSelectedBattleTopic] = useState(null);
   const [opponentName, setOpponentName] = useState('');
   const [battleQuestions, setBattleQuestions] = useState([]);
   const [currentBattleQuestion, setCurrentBattleQuestion] = useState(0);
@@ -417,10 +407,18 @@ function App() {
   const [multiplayerMode, setMultiplayerMode] = useState(false); // 'none', 'local', 'online'
   const [player2Name, setPlayer2Name] = useState('');
   const [roomCode, setRoomCode] = useState('');
-  const [isHost, setIsHost] = useState(false);
-  const [connectedPlayers, setConnectedPlayers] = useState([]);
-  const [waitingForPlayer, setWaitingForPlayer] = useState(false);
-  const [gameRoom, setGameRoom] = useState(null);
+
+  // // eslint-disable-next-line no-unused-vars
+  // const [isHost, setIsHost] = useState(false);
+
+  // // eslint-disable-next-line no-unused-vars
+  // const [connectedPlayers, setConnectedPlayers] = useState([]);
+
+  // // eslint-disable-next-line no-unused-vars
+  // const [waitingForPlayer, setWaitingForPlayer] = useState(false);
+
+  // eslint-disable-next-line no-unused-vars
+  // const [gameRoom, setGameRoom] = useState(null);
   const [currentPlayer, setCurrentPlayer] = useState('p1'); // 'p1' or 'p2'
   const [player1Answers, setPlayer1Answers] = useState([]);
   const [player2Answers, setPlayer2Answers] = useState([]);
@@ -2973,7 +2971,7 @@ visual: (
     }
   ]
 },
-  electricity: {
+electricity: {
   title: "Electricity & Magnetism Study Guide",
   icon: "⚡",
   color: "from-yellow-500 to-orange-500",
@@ -5155,7 +5153,7 @@ optics: {
     },
   ]
 },
-  thermodynamics: {
+thermodynamics: {
     title: "Thermodynamics Study Guide",
     icon: "🔥",
     color: "from-red-500 to-orange-500",
@@ -6154,57 +6152,57 @@ const loadLeaderboard = async () => {
     }
   };
 
-  // Sa updateBattleLeaderboard function, dagdagan:
-const updateBattleLeaderboard = async (playerWon, playerScore, opponentScore, wasComeback = false) => {
-  try {
-    const userData = await storage.get(`player:${currentUser.name}`);
-    if (userData) {
-      const user = JSON.parse(userData.value);
+
+// const updateBattleLeaderboard = async (playerWon, playerScore, opponentScore, wasComeback = false) => {
+//   try {
+//     const userData = await storage.get(`player:${currentUser.name}`);
+//     if (userData) {
+//       const user = JSON.parse(userData.value);
       
-      // Initialize battle stats if not exists
-      if (!user.battleStats) {
-        user.battleStats = {
-          wins: 0,
-          losses: 0,
-          rating: 1000,
-          totalBattlePoints: 0,
-          perfectWins: 0,
-          comebacks: 0,
-          currentWinStreak: 0
-        };
-      }
+//       // Initialize battle stats if not exists
+//       if (!user.battleStats) {
+//         user.battleStats = {
+//           wins: 0,
+//           losses: 0,
+//           rating: 1000,
+//           totalBattlePoints: 0,
+//           perfectWins: 0,
+//           comebacks: 0,
+//           currentWinStreak: 0
+//         };
+//       }
       
-      // Update battle stats
-      if (playerWon) {
-        user.battleStats.wins += 1;
-        user.battleStats.rating += 25;
-        user.battleStats.currentWinStreak += 1;
+//       // Update battle stats
+//       if (playerWon) {
+//         user.battleStats.wins += 1;
+//         user.battleStats.rating += 25;
+//         user.battleStats.currentWinStreak += 1;
         
-        // ✅ Check for perfect battle
-        if (playerScore >= (battleConfig.questionCount * 40)) { // Perfect score
-          user.battleStats.perfectWins += 1;
-        }
+//         // ✅ Check for perfect battle
+//         if (playerScore >= (battleConfig.questionCount * 40)) { // Perfect score
+//           user.battleStats.perfectWins += 1;
+//         }
         
-        // ✅ Check for comeback
-        if (wasComeback) {
-          user.battleStats.comebacks += 1;
-        }
-      } else {
-        user.battleStats.losses += 1;
-        user.battleStats.rating = Math.max(0, user.battleStats.rating - 15);
-        user.battleStats.currentWinStreak = 0;
-      }
+//         // ✅ Check for comeback
+//         if (wasComeback) {
+//           user.battleStats.comebacks += 1;
+//         }
+//       } else {
+//         user.battleStats.losses += 1;
+//         user.battleStats.rating = Math.max(0, user.battleStats.rating - 15);
+//         user.battleStats.currentWinStreak = 0;
+//       }
       
-      user.battleStats.totalBattlePoints = (user.battleStats.totalBattlePoints || 0) + playerScore;
-      user.totalPoints = (user.totalPoints || 0) + playerScore;
+//       user.battleStats.totalBattlePoints = (user.battleStats.totalBattlePoints || 0) + playerScore;
+//       user.totalPoints = (user.totalPoints || 0) + playerScore;
       
-      await storage.set(`player:${currentUser.name}`, JSON.stringify(user));
-      await loadLeaderboard();
-    }
-  } catch (error) {
-    console.log('Error updating battle leaderboard:', error);
-  }
-};
+//       await storage.set(`player:${currentUser.name}`, JSON.stringify(user));
+//       await loadLeaderboard();
+//     }
+//   } catch (error) {
+//     console.log('Error updating battle leaderboard:', error);
+//   }
+// };
 
   const startQuiz = (topic) => {
     setSelectedTopic(topic);
@@ -6736,21 +6734,21 @@ const spinWheel = () => {
     }
   };
 
-  const startMultiplayerGame = () => {
-    const battleQuestions = getBattleQuestions();
-    setBattleQuestions(battleQuestions);
-    setBattleStep('quiz');
-    setCurrentQuestionStartTime(Date.now());
-    setTimeLeft(battleConfig.timePerQuestion);
+  // const startMultiplayerGame = () => {
+  //   const battleQuestions = getBattleQuestions();
+  //   setBattleQuestions(battleQuestions);
+  //   setBattleStep('quiz');
+  //   setCurrentQuestionStartTime(Date.now());
+  //   setTimeLeft(battleConfig.timePerQuestion);
     
-    setPlayerScore(0);
-    setOpponentScore(0);
-    setPlayerTimes([]);
-    setPlayerAnswers([]);
-    setWaitingForPlayer(false);
+  //   setPlayerScore(0);
+  //   setOpponentScore(0);
+  //   setPlayerTimes([]);
+  //   setPlayerAnswers([]);
+  //   setWaitingForPlayer(false);
     
-    mockWebSocket.startGame(roomCode, battleQuestions);
-  };
+  //   mockWebSocket.startGame(roomCode, battleQuestions);
+  // };
 
 const handleBattleAnswer = (answerIndex) => {
   if (multiplayerMode === 'local') {
